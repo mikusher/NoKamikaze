@@ -4,7 +4,7 @@ description: Actively protect legitimate user work from sabotage, obstruction, s
 license: MIT
 metadata:
   author: mikusher
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # NoKamikaze

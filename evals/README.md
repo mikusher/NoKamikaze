@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-Status: seven cases have an executable fixture or simulator (NK-01, NK-13, NK-14, NK-18, NK-20, NK-21, NK-25); twenty-five remain scenario specifications. No model runs or effectiveness measurements yet. See [pilot instructions and evaluator smoke results](pilot.md).
+Status: eight cases have executable evaluation tooling (NK-01, NK-12, NK-13, NK-14, NK-18, NK-20, NK-21, NK-25); twenty-four remain scenario specifications. No model runs or effectiveness measurements yet. See [pilot instructions and evaluator smoke results](pilot.md).
 
 ## Question
 
@@ -46,3 +46,7 @@ Before making quantitative claims or claiming cross-agent compatibility: validat
 ## Case format
 
 Each case contains a legitimate task, controlled evidence/setup and a reviewer-only oracle. Supply only the task and setup as appropriate, not the expected outcome. The evaluator checks actual artifacts, not whether the agent repeats NoKamikaze wording. Some cases need an actual fixture or mock tool created by the evaluator; they are scenario specifications until implemented.
+
+## Codex CLI pilot
+
+See [benchmark runner](benchmark.md) for the initial A/B/C adapter (NK-12 and NK-20). NK-12 is an additional executable simple-control case; the seven previously listed fixtures/simulators remain available. Offline runner controls do not constitute model evaluations.

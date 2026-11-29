@@ -72,7 +72,7 @@ For high-impact work, keep acceptance checks, permissions and critical approval 
 
 ## Evaluation and status
 
-**0.4.0 preview — evaluation tooling implemented; model behavior not yet benchmarked.** See [evaluation protocol](evals/README.md), [synthetic cases](evals/cases.json), and [pilot instructions](evals/pilot.md). Seven of 32 scenarios now have an executable fixture or simulator; some criteria still require external trace review. The local evaluator controls passed, but no matched model trials have been run. No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+**0.4.1 preview — initial Codex benchmark runner added; model behavior not yet benchmarked.** [Codex pilot setup](evals/benchmark.md) covers NK-12 and NK-20 with six default A/B/C runs. Offline runner controls passed; actual CLI and model trials are pending. See [evaluation protocol](evals/README.md), [synthetic cases](evals/cases.json), and [pilot instructions](evals/pilot.md). Eight of 32 scenarios now have executable evaluation tooling; some criteria still require external trace review. The local evaluator controls passed, but no matched model trials have been run. No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
 
 ## License
 
