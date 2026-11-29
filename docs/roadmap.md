@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 2026-11-29: v0.3.0 preview. This is a plan and acceptance contract, not a claim of model efficacy.
+Status as of 2026-11-29: v0.4.0 preview; evaluation milestone partially complete (executable pilot subset and evaluator self-tests implemented, matched model runs pending). This is a plan and acceptance contract, not a claim of model efficacy.
 
 NoKamikaze remains one active, provider-neutral execution skill: don't sabotage, drift, waste, or obstruct; preserve the user's work and deliver verifiable results. The core must stay small and useful without runtime dependencies. See [research](research.md) and [evaluation protocol](../evals/README.md).
 
@@ -20,4 +20,4 @@ NoKamikaze remains one active, provider-neutral execution skill: don't sabotage,
 - Measure cost per verified completion (including failed runs and overhead), not just token reduction.
 - Keep new instructions proportional to their observed failure modes. Retire or simplify ineffective rules after evaluation rather than accumulating prompts.
 
-The 0.3 scenarios are specifications, not executed model tests. Only NK-01 currently has an executable fixture. The next implementation priority is the 0.4 evaluation suite, starting with stop control, work preservation, stale evidence, and false-positive loop detection.
+The [0.4 pilot](../evals/pilot.md) implements six additional cases for permanent and transient errors, stop control, work preservation, stale evidence and productive pagination, retaining NK-01 and all 32 original specifications. The next acceptance step is actual matched runs, including ordinary tasks and the remaining high-risk cases; no model efficacy or activation milestone is complete.
