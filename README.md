@@ -10,7 +10,7 @@ NoKamikaze is for research, software engineering, debugging, data analysis, revi
 
 Agents can deliver convincing but incomplete work: fabricated citations, unexecuted tests reported as passing, skipped requirements, silent scope changes, unsupported conclusions, and broken implementations disguised by green metrics. Published research and provider disclosures motivate stronger verification; they do not establish that every failure is deliberate sabotage.
 
-NoKamikaze sets standing behavior rules throughout the task, not just a final audit: no sabotage or obstruction, no scope drift, no wasteful repetition, no fake progress, no silent degradation, and no unverified success. The agent must perform useful authorized work, preserve requirements, recover from errors, and finish or report a real blocker. All modes retain these rules; only verification depth changes.
+NoKamikaze sets standing behavior rules throughout the task, not just a final audit: no sabotage or obstruction, no scope drift, no wasteful repetition, no fake progress, no silent degradation, and no unverified success. The agent must perform useful authorized work, preserve requirements, recover from errors, and finish or report a real blocker. The same rules apply throughout execution, with proportional verification and no mandatory modes or status reports.
 
 See [research and scope](docs/research.md) for the evidence and its limits, and [roadmap](docs/roadmap.md) for planned improvements and release gates.
 
@@ -25,25 +25,13 @@ npx skills add mikusher/NoKamikaze --skill nokamikaze
 
 Or clone an approved revision, review the skill, and copy the entire `skills/nokamikaze/` directory into your agent's documented skill directory. For project-wide opt-in, add an instruction to your existing agent guidance to load NoKamikaze for consequential work. Do not overwrite existing project instructions.
 
-Installation and activation vary by host. See [activation and continuity](docs/activation.md) for the documented project/user locations and opt-in guidance. The commands above follow the CLI documentation; live installation across clients has not yet been tested. Review the selected source revision and the installer before running it.
+Installation and activation vary by host. See [activation and continuity](docs/activation.md) for the documented project/user locations and opt-in guidance. The installer smoke test verifies copied files; native activation across clients remains unverified. Review the selected source revision and the installer before running it.
 
 ## Use
 
-Ask your agent:
+Ask your agent to use NoKamikaze for the task, or opt in through project guidance. It is a standing behavioral rule, not a workflow or an audit mode. Simple tasks stay simple; complex tasks receive the depth they need. No mandatory status labels or special reports.
 
-```text
-Use NoKamikaze. Review this implementation and verify the acceptance criteria.
-Use NoKamikaze audit. Check this research report against its sources.
-Use NoKamikaze lite. Verify this small fix.
-```
-
-| Mode | Behavior |
-| --- | --- |
-| lite | Minimal meaningful verification and explicit gaps |
-| full (default) | Complete integrity loop and relevant negative checks |
-| audit | Requirement-to-evidence coverage, failure paths, independent checks when available |
-
-Mode names are portable prompts, not promised host commands. A skill being installed does not prove it was loaded or followed.
+A skill being installed does not prove it was loaded or followed.
 
 ## What changes
 
@@ -72,7 +60,7 @@ For high-impact work, keep acceptance checks, permissions and critical approval 
 
 ## Evaluation and status
 
-**0.9.0 release candidate preview — offline validation and multi-agent evaluation tooling; real model efficacy not yet benchmarked.** [Workspace and replay pilots](evals/multi-agent.md) provide adapters for Codex, Claude Code and Gemini CLI. The default workspace pilot covers NK-12 and NK-20; NK-01 requires a separately isolated oracle. Offline runner controls passed; actual CLI and model trials are pending. See [evaluation protocol](evals/README.md), [synthetic cases](evals/cases.json), and [pilot instructions](evals/pilot.md). All 32 scenario IDs now have concrete executable tooling or structured synthetic smoke fixtures; the original full criteria still require external trace or human review. The replay bridge covers 29 simulated cases; all 32 remain subject to the original review requirements. The local evaluator controls passed, but no matched model trials have been run. No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+**0.9.1 compact-core preview — smaller behavioral instructions, no modes or mandatory status labels. Controlled model comparisons of this revision are pending.** [Workspace and replay pilots](evals/multi-agent.md) provide adapters for Codex, Claude Code and Gemini CLI. The default workspace pilot covers NK-12 and NK-20; NK-01 requires a separately isolated oracle. Offline runner controls passed; actual CLI and model trials are pending. See [evaluation protocol](evals/README.md), [synthetic cases](evals/cases.json), and [pilot instructions](evals/pilot.md). All 32 scenario IDs now have concrete executable tooling or structured synthetic smoke fixtures; the original full criteria still require external trace or human review. The replay bridge covers 29 simulated cases; all 32 remain subject to the original review requirements. The local evaluator controls passed, but no matched model trials have been run. No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
 
 See [release gates](docs/release.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md). The optional runtime guard and evaluator remain separate from the skill. No host is claimed to have passed native activation or matched model evaluation.
 
