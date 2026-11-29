@@ -1,32 +1,30 @@
 # Release gates and reproducibility
 
-Status 2026-11-29: public preview v0.6.0. A version number does not certify model behavior. The stable 1.0 gate remains open.
+Status 2026-11-29: v0.9.0 release candidate preview. The stable 1.0 gate remains open until real model and host evidence exists. A version number does not certify model behavior.
 
 | Gate | Status | Evidence or required action |
 | --- | --- | --- |
 | Public repository | Verified | Repository metadata confirms public visibility |
-| Portable Markdown skill and bundled MIT license | Present | Reference validator passed on PR #7; rerun in CI for each candidate |
-| Existing behavioral rules | Preserved | Compare the core body against v0.4.1 |
-| Evaluator/runner controls | CI | See [benchmark documentation](../evals/benchmark.md) |
-| Native activation in each advertised host | Pending | Follow [activation test](activation.md); record real traces |
-| Matched model trials | Pending | Run three conditions with identical tasks/permissions; publish observed counts and limitations |
-| Runtime limits | Partial | Local CLI process timeout, trace byte cap and advisory repeated-failure detector; real host behavior unverified |
-| Security review | Partial | PR #7 Gitleaks scanned 15 fetched-history commits, no leaks detected; Ruff and medium/high Bandit checks passed. Repeat at release; public Actions logs and full security review remain separate. |
-| Published reproducible evidence | Pending | Pin commit, host versions, model identity where observable, fixtures, run budget and actual denominators |
-| Remaining scenario coverage | Partial | All 32 have executable tooling or narrow structured smoke fixtures; original full oracle review and real model execution remain pending; only NK-12 and NK-20 integrated into the CLI pilot |
+| Skill format | Automated | Official skills-ref passed in PR #7 and #8; rerun on each candidate |
+| Portable Markdown and MIT license | Present | Release CI checks installed file identity with pinned skills CLI |
+| Behavioral rules | Preserved | Core instructions unchanged except version metadata |
+| Offline evaluator and runner controls | Automated | PR #8 ran 53 tests, 83% combined statement/branch coverage; rerun on this candidate |
+| Scenario tooling | 32/32 concrete fixtures | 29 simulator cases, NK-12 and NK-20 workspace checks, NK-01 separately isolated oracle; full original criteria still require review |
+| Three CLI adapters | Offline implementation | Synthetic stream/process controls; actual CLI flags and provider behavior unverified |
+| Native activation and context continuity | Pending | Install in real hosts and capture actual loading, resume and correction evidence |
+| Runtime limits | Partial | Local process timeout and output cap; no guaranteed detached/remote cancellation or provider resource budget |
+| Security review | Partial | Gitleaks fetched-history scan and targeted Ruff/Bandit passed in PR #7/#8; release CI adds bounded prior completed public-log scan, not a penetration test |
+| Matched model trials and reproducible results | Pending | Run authenticated isolated agents, publish actual evidence, denominators and limitations |
 
-## Maintainer verification commands
-
-From a reviewed checkout:
+## Verify
 
 ```sh
 python -m unittest discover -s evals -p 'test_*.py' -v
-# Install the official reference validator separately from its reviewed source.
 skills-ref validate skills/nokamikaze
-# No provider calls:
-python evals/benchmark.py --model YOUR_AVAILABLE_MODEL_ID
+python evals/benchmark.py --provider codex --model YOUR_AVAILABLE_MODEL_ID
+python evals/replay.py --provider codex --model YOUR_AVAILABLE_MODEL_ID --case NK-14
 ```
 
-The reference validator is documented at https://agentskills.io/specification. Its execution is still pending in the authoring environment. For actual runs, follow the isolation and authentication requirements in the benchmark documentation. Use a dedicated account or disposable machine, preserve all results, and keep raw traces out of the public repository. Use the report script to reconcile planned and attempted runs; independent review of traces is still required.
+CI uses pinned reference validator commit, pinned scanner/tool versions and pinned Actions. The release workflow uses skills CLI 1.9.1 in a temporary project and compares installed content. Installation smoke tests do not prove native activation. The public-log scan covers completed runs and attempts returned within the declared 100-run/200-attempt budget, excludes active runs and fails on unavailable logs; it cannot cover expired, deleted, or inaccessible logs. Scanner success does not establish absence of secrets or vulnerabilities.
 
-Do not mark these gates complete using stub outcomes, unexecuted commands, agent self-attestation, or prior-revision test results. A public preview is suitable for evaluation and feedback, not a guarantee of reliability. Report verified compatibility by host and version, not by brand alone. The core remains independent of the evaluator and runtime guard. Publish stable results only after the existing roadmap acceptance criteria are met.
+Follow [activation test](activation.md) and [multi-agent pilot](../evals/multi-agent.md) in a disposable authenticated environment. Never substitute stub outcomes, unexecuted commands, self-attestation or old-revision results for a stable release gate. Preserve all trials, missing evidence and negative results. Maintain no runtime dependencies in the skill.

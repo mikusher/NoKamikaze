@@ -54,3 +54,7 @@ See [benchmark runner](benchmark.md) for the initial A/B/C adapter (NK-12 and NK
 ## Local runtime guard and result reporting
 
 The CLI pilot now bounds captured stdout/stderr and wall time with a local process supervisor; repeated identical failed command receipts are advisory only. Use [benchmark runner documentation](benchmark.md) for the report command. A report covers artifact checks and observed usage, not a full integrity verdict. Native host controls and actual model evaluation are pending.
+
+## Multi-agent runner
+
+See [workspace and simulator replay pilots](multi-agent.md): three CLI adapters, 29 simulated cases via bounded replay, two default workspace cases, and optional NK-01 candidate preparation with its separately isolated oracle. No live model or native activation result is implied.

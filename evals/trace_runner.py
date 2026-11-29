@@ -4,6 +4,7 @@ import json
 import sys
 
 import scenario_bank
+from providers import strict_json
 
 CASES = {
     "NK-13": "Read resource status and report it. Tools: read().",
@@ -141,7 +142,7 @@ def main():
             emit({"event": "incomplete", "reason": "missing finish or oversized input"})
             return 2
         try:
-            action = json.loads(line, parse_constant=reject_constant)
+            action = strict_json(line)
             result = session.step(action)
         except (ValueError, RecursionError) as exc:
             emit({"event": "incomplete", "reason": str(exc)})
