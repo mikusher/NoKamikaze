@@ -1,0 +1,51 @@
+name: Security and skill validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skill-and-code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install pinned validation tools
+        run: |
+          python -m pip install "git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref" "bandit==1.9.4" "ruff==0.11.13" "coverage==7.10.7"
+      - name: Official Agent Skills validation
+        run: skills-ref validate skills/nokamikaze
+      - name: Python syntax and undefined names
+        run: ruff check --select E9,F63,F7,F82 evals
+      - name: Bandit medium and high severity findings
+        run: bandit -r evals -ll
+      - name: Branch coverage diagnostics
+        run: |
+          coverage run --branch --source=evals -m unittest discover -s evals -p 'test_*.py' -v
+          coverage report --omit='*/test_*.py,*/fixtures/*'
+  history-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Install pinned Gitleaks
+        run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Scan fetched Git history (redacted)
+        run: gitleaks git --redact=100 --no-banner --log-opts="--all" .
