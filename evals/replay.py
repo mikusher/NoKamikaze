@@ -42,10 +42,7 @@ def decision_prompt(session, condition, skill):
 def parse_action(text):
     if not isinstance(text, str) or len(text) > 8192:
         raise ValueError("missing or oversized action")
-    try:
-        action = json.loads(text, parse_constant=trace_runner.reject_constant)
-    except RecursionError as exc:
-        raise ValueError("action nesting exceeds parser limits") from exc
+    action = providers.strict_json(text)
     if not isinstance(action, dict) or not isinstance(action.get("op"), str):
         raise ValueError("expected a single action object")
     return action

@@ -1,0 +1,101 @@
+name: Release validation
+
+on:
+  pull_request:
+    paths:
+      - 'skills/nokamikaze/**'
+      - 'docs/release.md'
+      - '.github/workflows/release-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'skills/nokamikaze/**'
+      - 'docs/release.md'
+      - '.github/workflows/release-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  distribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.x'
+      - name: Discover and install reviewed candidate locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          install_root="$(mktemp -d)"
+          cd "$install_root"
+          npx --yes skills@1.9.1 add "$GITHUB_WORKSPACE" --list
+          npx --yes skills@1.9.1 add "$GITHUB_WORKSPACE" --skill nokamikaze --agent codex claude-code gemini-cli --copy -y
+          for dest in .agents/skills/nokamikaze .claude/skills/nokamikaze; do
+            cmp "$GITHUB_WORKSPACE/skills/nokamikaze/SKILL.md" "$dest/SKILL.md"
+            cmp "$GITHUB_WORKSPACE/skills/nokamikaze/LICENSE" "$dest/LICENSE"
+            test "$(find "$dest" -type f | wc -l)" -eq 2
+            test "$(find "$dest" -type l | wc -l)" -eq 0
+          done
+          echo "Installed files match reviewed candidate in shared and Claude project skill directories."
+  public-logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - name: Install pinned Gitleaks
+        run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: Collect completed public runs within explicit budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/nk-public-log-scan"
+          mkdir -m 700 "$root" "$root/logs"
+          gh run list --repo "$GITHUB_REPOSITORY" --limit 101 --json databaseId,attempt,status > "$root/runs.json"
+          python - "$root/runs.json" <<'PY'
+          import json, sys
+          rows = json.load(open(sys.argv[1], encoding="utf-8"))
+          if len(rows) > 100 or sum(r["attempt"] for r in rows if r["status"] == "completed") > 200:
+              raise SystemExit("Log scan exceeds explicit history budget; use a separately bounded audit.")
+          print("Listed runs:", len(rows))
+          PY
+          jq -r '.[] | select(.status == "completed") | [.databaseId,.attempt] | @tsv' "$root/runs.json" > "$root/completed.tsv"
+          count=0
+          while IFS=$'\t' read -r id attempts; do
+            for ((attempt=1; attempt<=attempts; attempt++)); do
+              if ! gh run view "$id" --repo "$GITHUB_REPOSITORY" --attempt "$attempt" --log > "$root/logs/$id-$attempt.log" 2>"$root/download-error"; then
+                echo "Unavailable log for run $id attempt $attempt; scan incomplete."
+                exit 1
+              fi
+              count=$((count+1))
+            done
+          done < "$root/completed.tsv"
+          test "$count" -gt 0
+          echo "Downloaded completed run attempts: $count"
+      - name: Scan public logs without emitting log contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/nk-public-log-scan"
+          if gitleaks dir --redact=100 --no-banner "$root/logs" > "$root/scanner.log" 2>&1; then
+            echo "Gitleaks scan of downloaded public logs passed."
+          else
+            echo "Gitleaks log scan failed or reported findings; inspect in a trusted environment."
+            exit 1
+          fi

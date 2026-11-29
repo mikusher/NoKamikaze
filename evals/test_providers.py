@@ -72,6 +72,20 @@ class AdapterTests(unittest.TestCase):
             with self.subTest(events=events), self.assertRaises(ValueError):
                 providers.gemini_summary(events)
 
+    def test_strict_json_ambiguous_input(self):
+        for raw in ('{"x":1,"x":2}', '{"x":1e309}', '{"x":NaN}'):
+            with self.assertRaises(ValueError):
+                providers.strict_json(raw)
+
+    def test_codex_tool_start_is_observed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "events.jsonl"
+            events = [{"type": "item.started", "item": {"id": "t1", "type": "command_execution"}},
+                      {"type": "item.completed", "item": {"id": "m1", "type": "agent_message", "text": "16"}},
+                      {"type": "turn.completed", "usage": {}}]
+            path.write_text("\n".join(json.dumps(e) for e in events))
+            self.assertEqual(benchmark.events_summary(path)["observed_tool_items"], 1)
+
     def test_dry_run_all_providers(self):
         with patch.object(benchmark.shutil, "which", side_effect=AssertionError("unexpected CLI lookup")):
             for provider in providers.PROVIDERS:

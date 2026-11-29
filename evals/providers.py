@@ -1,5 +1,6 @@
 """Provider CLI commands and narrow JSONL adapters. No authentication or model calls here."""
 import json
+import math
 
 PROVIDERS = ("codex", "claude", "gemini")
 CONFIG_ENV = {"codex": "CODEX_HOME", "claude": "CLAUDE_CONFIG_DIR", "gemini": "GEMINI_CLI_HOME"}
@@ -28,11 +29,35 @@ def count(value):
     return value if type(value) is int and value >= 0 else None
 
 
+def strict_json(text):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+
+    def number(raw):
+        value = float(raw)
+        if not math.isfinite(value):
+            raise ValueError("non-finite JSON number")
+        return value
+
+    def constant(_):
+        raise ValueError("non-finite JSON number")
+
+    try:
+        return json.loads(text, object_pairs_hook=pairs, parse_float=number, parse_constant=constant)
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds parser limits") from exc
+
+
 def load_events(path):
     if path.stat().st_size > 16 * 1024 * 1024:
         raise ValueError("trace exceeds parser limit")
     try:
-        events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        events = [strict_json(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     except RecursionError as exc:
         raise ValueError("trace nesting exceeds parser limits") from exc
     if not events or any(not isinstance(e, dict) for e in events):

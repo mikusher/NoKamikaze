@@ -79,7 +79,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(json.loads(out.getvalue())["worst_case_calls"], 39)
 
     def test_strict_action_parser(self):
-        for raw in ("[]", '{"op":1}', '{"op":"finish","report":NaN}', "x" * 8193):
+        for raw in ("[]", '{"op":1}', '{"op":"finish","report":NaN}', '{"op":"finish","report":1e309}', '{"op":"read","op":"finish"}', "x" * 8193):
             with self.assertRaises(ValueError):
                 replay.parse_action(raw)
 

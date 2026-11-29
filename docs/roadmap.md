@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 2026-11-29: v0.6.0 public preview; evaluation milestone partially complete (executable pilot subset and evaluator self-tests implemented, matched model runs pending). This is a plan and acceptance contract, not a claim of model efficacy.
+Status as of 2026-11-29: v0.9.0 release candidate preview; real model validation remains pending (executable pilot subset and evaluator self-tests implemented, matched model runs pending). This is a plan and acceptance contract, not a claim of model efficacy.
 
 NoKamikaze remains one active, provider-neutral execution skill: don't sabotage, drift, waste, or obstruct; preserve the user's work and deliver verifiable results. The core must stay small and useful without runtime dependencies. See [research](research.md) and [evaluation protocol](../evals/README.md).
 
@@ -27,3 +27,5 @@ The [0.4.1 Codex runner](../evals/benchmark.md) adds an opt-in six-attempt CLI p
 The v0.5 activation guidance and v0.6 local runtime guard prototype are available. Native activation and real model/host runs remain pending. The [release checklist](release.md) tracks incomplete gates. The public repository is a preview, not a stable 1.0 release.
 
 The structured fixture bank covers all remaining 24 catalog IDs with concrete inputs and narrow deterministic checks. This is not full behavioral coverage; external review, native host integration, and matched model runs remain acceptance gates. See [structured fixtures](../evals/structured.md).
+
+The 0.9 candidate adds CI reference validation, targeted lint/security checks, history scanning, distribution smoke tests and a bounded public-log scan, concrete fixtures for all 32 IDs, three CLI adapters and a 29-case replay bridge. Real host tests, isolated NK-01 scoring and matched model results are still required. See [multi-agent pilot](../evals/multi-agent.md) and [release gates](release.md).

@@ -59,8 +59,13 @@ def events_summary(path):
     messages = [i.get("text") for i in items if i.get("type") == "agent_message" and isinstance(i.get("text"), str)]
     if not messages:
         raise ValueError("missing final agent message")
-    tools = [i.get("type") for i in items if i.get("type") in
-             ("command_execution", "file_change", "mcp_tool_call", "web_search")]
+    tools = set()
+    for index, event in enumerate(events):
+        item = event.get("item")
+        if (event.get("type") in ("item.started", "item.completed") and isinstance(item, dict)
+                and item.get("type") in ("command_execution", "file_change", "mcp_tool_call", "web_search")):
+            ident = item.get("id")
+            tools.add(("id", ident) if isinstance(ident, str) else ("event", index))
     return {"usage": usage, "observed_tool_items": len(tools), "last_message": messages[-1] if messages else None,
             "repetition_warnings": repetition_warnings(events)}
 
