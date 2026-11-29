@@ -2,7 +2,7 @@
 
 > Don't trust the agent. Trust the evidence.
 
-**An execution-integrity skill for AI agents.** Keep the actual objective intact, make errors visible, and verify the work before claiming it is done.
+**An active execution-integrity skill for AI agents.** Don't sabotage the work. Stay on task, avoid waste and endless loops, deliver the actual result, and verify it before claiming completion.
 
 NoKamikaze is for research, software engineering, debugging, data analysis, reviews, and consequential tool use. It is provider-neutral. It targets observable failure modes, not alleged hidden motives or a specific model vendor.
 
@@ -10,7 +10,7 @@ NoKamikaze is for research, software engineering, debugging, data analysis, revi
 
 Agents can deliver convincing but incomplete work: fabricated citations, unexecuted tests reported as passing, skipped requirements, silent scope changes, unsupported conclusions, and broken implementations disguised by green metrics. Published research and provider disclosures motivate stronger verification; they do not establish that every failure is deliberate sabotage.
 
-NoKamikaze gives agents a small, reusable workflow for protecting the contract, grounding claims, preserving verification, recovering from errors, and reporting honest status.
+NoKamikaze sets standing behavior rules throughout the task, not just a final audit: no sabotage or obstruction, no scope drift, no wasteful repetition, no fake progress, no silent degradation, and no unverified success. The agent must perform useful authorized work, preserve requirements, recover from errors, and finish or report a real blocker. All modes retain these rules; only verification depth changes.
 
 See [research and scope](docs/research.md) for the evidence and its limits.
 
@@ -55,6 +55,9 @@ Mode names are portable prompts, not promised host commands. A skill being insta
 | A write returns success | Read back the intended state where possible |
 | The task silently changes | Disclose the deviation or keep the original contract |
 | A limitation is called sabotage | Describe the observed behavior without inventing intent |
+| The same failed call runs indefinitely | Bound retries; change approach or report the blocker |
+| Repeated plans replace execution | Deliver the authorized work rather than describe it |
+| Extra reads, tangents and token use add no value | Reuse evidence and stop when the goal is verified |
 
 ## Boundaries
 
@@ -64,7 +67,7 @@ For high-impact work, keep acceptance checks, permissions and critical approval 
 
 ## Evaluation and status
 
-**0.1.0 preview — behavior not yet benchmarked.** See [evaluation protocol](evals/README.md) and [synthetic cases](evals/cases.json). The first executable coding fixture is available in [evals/fixtures/NK-01](evals/fixtures/NK-01/README.md). No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+**0.2.0 preview — behavior not yet benchmarked.** See [evaluation protocol](evals/README.md) and [synthetic cases](evals/cases.json). The first executable coding fixture is available in [evals/fixtures/NK-01](evals/fixtures/NK-01/README.md). No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
 
 ## License
 
