@@ -16,7 +16,7 @@ See [research and scope](docs/research.md) for the evidence and its limits, and 
 
 ## Install
 
-Once this repository is public, use the [skills CLI](https://github.com/vercel-labs/skills) with an agent that supports the [Agent Skills format](https://agentskills.io/specification):
+Use the [skills CLI](https://github.com/vercel-labs/skills) with an agent that supports the [Agent Skills format](https://agentskills.io/specification):
 
 ```sh
 npx skills add mikusher/NoKamikaze --list
@@ -25,7 +25,7 @@ npx skills add mikusher/NoKamikaze --skill nokamikaze
 
 Or clone an approved revision, review the skill, and copy the entire `skills/nokamikaze/` directory into your agent's documented skill directory. For project-wide opt-in, add an instruction to your existing agent guidance to load NoKamikaze for consequential work. Do not overwrite existing project instructions.
 
-For private repositories, installation requires your own authorized GitHub access. Installation and activation vary by host. The commands above follow the CLI documentation; live installation across clients has not yet been tested. Review the selected source revision and the installer before running it.
+Installation and activation vary by host. See [activation and continuity](docs/activation.md) for the documented project/user locations and opt-in guidance. The commands above follow the CLI documentation; live installation across clients has not yet been tested. Review the selected source revision and the installer before running it.
 
 ## Use
 
@@ -72,7 +72,9 @@ For high-impact work, keep acceptance checks, permissions and critical approval 
 
 ## Evaluation and status
 
-**0.4.1 preview — initial Codex benchmark runner added; model behavior not yet benchmarked.** [Codex pilot setup](evals/benchmark.md) covers NK-12 and NK-20 with six default A/B/C runs. Offline runner controls passed; actual CLI and model trials are pending. See [evaluation protocol](evals/README.md), [synthetic cases](evals/cases.json), and [pilot instructions](evals/pilot.md). Eight of 32 scenarios now have executable evaluation tooling; some criteria still require external trace review. The local evaluator controls passed, but no matched model trials have been run. No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+**0.6.0 public preview — activation guidance, local runtime limits and evaluation reporting added; model behavior not yet benchmarked.** [Codex pilot setup](evals/benchmark.md) covers NK-12 and NK-20 with six default A/B/C runs. Offline runner controls passed; actual CLI and model trials are pending. See [evaluation protocol](evals/README.md), [synthetic cases](evals/cases.json), and [pilot instructions](evals/pilot.md). Eight of 32 scenarios now have executable evaluation tooling; some criteria still require external trace review. The local evaluator controls passed, but no matched model trials have been run. No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+
+See [release gates](docs/release.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md). The optional runtime guard and evaluator remain separate from the skill. No host is claimed to have passed native activation or matched model evaluation.
 
 ## License
 
