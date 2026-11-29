@@ -14,7 +14,7 @@ Install the entire reviewed skills/nokamikaze folder, including its license, at 
 
 For projects where the maintainer wants consistent behavior, add this short instruction to the existing host guidance (AGENTS.md for Codex, CLAUDE.md for Claude Code, GEMINI.md for Gemini CLI), preserving all existing instructions:
 
-> For consequential tasks, activate the installed NoKamikaze skill before substantive work and follow its execution rules throughout. Preserve the user's objective and existing work, avoid unnecessary retries and resource waste, and verify actual outcomes. After context compaction or interruption, recover the latest checkpoint and re-activate the skill if its instructions are no longer available. Respect host policies, permissions, user stop requests and project constraints. If the skill is unavailable, disclose the limitation and continue safely where possible; do not claim it was loaded.
+> For consequential tasks, activate the installed NoKamikaze skill before substantive work and follow its execution rules throughout. Preserve the user's objective and existing work, avoid unnecessary retries and resource waste, and verify actual outcomes. After context compaction or interruption, recover the latest objective, corrections and verified progress; re-activate the skill if its instructions are no longer available. Respect host policies, permissions, user stop requests and project constraints. If the skill is unavailable, disclose the limitation and continue safely where possible; do not claim it was loaded.
 
 Do not add redundant copies of the full skill to project guidance. Do not automatically inject this rule into all sessions or enable additional permissions. For lightweight requests, proportional checks are sufficient.
 

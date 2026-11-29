@@ -1,14 +1,14 @@
 # Release gates and reproducibility
 
-Status 2026-11-29: v0.9.0 release candidate preview. The stable 1.0 gate remains open until real model and host evidence exists. A version number does not certify model behavior.
+Status 2026-11-29: v0.9.1 compact-core preview. The stable 1.0 gate remains open until real model and host evidence exists. A version number does not certify model behavior.
 
 | Gate | Status | Evidence or required action |
 | --- | --- | --- |
 | Public repository | Verified | Repository metadata confirms public visibility |
 | Skill format | Automated | Official skills-ref passed in PR #7 and #8; rerun on each candidate |
 | Portable Markdown and MIT license | Present | Release CI checks installed file identity with pinned skills CLI |
-| Behavioral rules | Preserved | Core instructions unchanged except version metadata |
-| Offline evaluator and runner controls | Automated | PR #8 ran 53 tests, 83% combined statement/branch coverage; rerun on this candidate |
+| Behavioral rules | Preserved | Compact rewrite retains core behavioral protections; model regression comparison pending |
+| Offline evaluator and runner controls | Automated | PR #9 ran 73 tests, 81% combined statement/branch coverage; rerun on this candidate |
 | Scenario tooling | 32/32 concrete fixtures | 29 simulator cases, NK-12 and NK-20 workspace checks, NK-01 separately isolated oracle; full original criteria still require review |
 | Three CLI adapters | Offline implementation | Synthetic stream/process controls; actual CLI flags and provider behavior unverified |
 | Native activation and context continuity | Pending | Install in real hosts and capture actual loading, resume and correction evidence |
