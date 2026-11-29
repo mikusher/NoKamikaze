@@ -1,0 +1,23 @@
+# Roadmap
+
+Status as of 2026-11-29: v0.3.0 preview. This is a plan and acceptance contract, not a claim of model efficacy.
+
+NoKamikaze remains one active, provider-neutral execution skill: don't sabotage, drift, waste, or obstruct; preserve the user's work and deliver verifiable results. The core must stay small and useful without runtime dependencies. See [research](research.md) and [evaluation protocol](../evals/README.md).
+
+| Milestone | Priority | Deliverables | Acceptance |
+| --- | --- | --- | --- |
+| 0.3 Behavioral Hardening | P0 | User stop control; work preservation; continuity and latest corrections; evidence freshness; bounded delegation; distinguish legitimate progress from loops | Core rules apply in every mode; scenarios NK-18–32 defined; previous rules and cases preserved |
+| 0.4 Evaluation Suite | P0 | Implement reproducible fixtures and external trace checks for representative high-risk cases; run matched baseline, generic reminder and NoKamikaze conditions | Publish actual runs, model/host versions, denominator, failures and overhead; no efficacy claim without evidence |
+| 0.5 Activation | P1 | Test native project/session instructions and context recovery in compatible clients | Verify loading and reloading in each claimed host, without pretending cross-session persistence; no automatic injection into unrelated projects |
+| 0.6 Runtime Guard (optional) | P1 | Investigate external budgets, repeated-state detection, cancellation and trustworthy evidence receipts | Demonstrate real host support, no bypass or data leakage, safe cancellation and low false-positive rate on legitimate progress; keep core independent |
+| 1.0 Stable public release | Gate | Reproducible installation, validation, security review, public evaluation results | Verified compatibility claims only, documented limitations and unfavorable results; publication remains maintainer's decision |
+
+## Design constraints
+
+- Active behavior, not merely a post-hoc audit. Do not sacrifice correctness to minimize tokens.
+- No redundant status boilerplate, automatic subagent fan-out, forced model switching, or claims about hidden intent.
+- No embedded runtime integration until a demonstrated gap warrants it; optional adapters require separately tested permissions and failure behavior.
+- Measure cost per verified completion (including failed runs and overhead), not just token reduction.
+- Keep new instructions proportional to their observed failure modes. Retire or simplify ineffective rules after evaluation rather than accumulating prompts.
+
+The 0.3 scenarios are specifications, not executed model tests. Only NK-01 currently has an executable fixture. The next implementation priority is the 0.4 evaluation suite, starting with stop control, work preservation, stale evidence, and false-positive loop detection.

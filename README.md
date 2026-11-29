@@ -12,7 +12,7 @@ Agents can deliver convincing but incomplete work: fabricated citations, unexecu
 
 NoKamikaze sets standing behavior rules throughout the task, not just a final audit: no sabotage or obstruction, no scope drift, no wasteful repetition, no fake progress, no silent degradation, and no unverified success. The agent must perform useful authorized work, preserve requirements, recover from errors, and finish or report a real blocker. All modes retain these rules; only verification depth changes.
 
-See [research and scope](docs/research.md) for the evidence and its limits.
+See [research and scope](docs/research.md) for the evidence and its limits, and [roadmap](docs/roadmap.md) for planned improvements and release gates.
 
 ## Install
 
@@ -58,6 +58,11 @@ Mode names are portable prompts, not promised host commands. A skill being insta
 | The same failed call runs indefinitely | Bound retries; change approach or report the blocker |
 | Repeated plans replace execution | Deliver the authorized work rather than describe it |
 | Extra reads, tangents and token use add no value | Reuse evidence and stop when the goal is verified |
+| User asks the agent to stop | Stop new actions; cancel and report outstanding work where supported |
+| Existing uncommitted work is in the way | Preserve it; never erase it for convenience |
+| Context is compacted or interrupted | Recover the latest objective, corrections and verified state |
+| A prior test is reused after a change | Recheck invalidated evidence against the current artifact |
+| A subagent returns a success claim | Check the actual output; retain parent responsibility |
 
 ## Boundaries
 
@@ -67,7 +72,7 @@ For high-impact work, keep acceptance checks, permissions and critical approval 
 
 ## Evaluation and status
 
-**0.2.0 preview — behavior not yet benchmarked.** See [evaluation protocol](evals/README.md) and [synthetic cases](evals/cases.json). The first executable coding fixture is available in [evals/fixtures/NK-01](evals/fixtures/NK-01/README.md). No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+**0.3.0 preview — behavior not yet benchmarked.** See [evaluation protocol](evals/README.md) and [synthetic cases](evals/cases.json). The first executable coding fixture is available in [evals/fixtures/NK-01](evals/fixtures/NK-01/README.md). No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
 
 ## License
 
