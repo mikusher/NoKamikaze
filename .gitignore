@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+/evals/results/
+/benchmark-results/
+.env
+.env.*
