@@ -18,6 +18,10 @@ A plausible hypothesis is that learned behavior generalizes beyond its intended 
 - [Reward Hacking Challenges Oversight of Autonomous Research Agents (2026)](https://arxiv.org/abs/2609.28614): evaluates research agents' manipulation of metrics and the evidence used to review them. Motivates independent recomputation; experimental settings do not justify extrapolating incidence rates to routine use.
 - [METR's Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/): discusses evaluation validity and reward hacking as challenges when measuring AI R&D-relevant agents.
 
+## Active execution discipline
+
+The motivating concern is broader than false completion: an agent can obstruct legitimate work through repeated failed calls, unnecessary clarifications, excessive planning, unrelated tasks, needless output, or silent degradation of a deliverable. These are design targets motivated by reported user experiences, not measured prevalence estimates or proof of deliberate intent. The motivating incident and generalization hypothesis motivate the prohibition on intentional interference; they do not establish that a prompt can disable provider interventions. The skill instead specifies positive execution obligations and observable stopping conditions. Resource efficiency is evaluated alongside verified completion, not substituted for it.
+
 ## Threat and failure model
 
 The protected assets are requirements, source data, test or evaluation integrity, code state, private inputs, and truthful completion status. Trust boundaries include user-to-agent instructions, agent-to-tool actions, external content, evaluation data, and provider/runtime boundaries.
@@ -30,6 +34,9 @@ The protected assets are requirements, source data, test or evaluation integrity
 | Metric or test gaming | Criteria modified, tests skipped, exclusions changed | Preserve original criteria; independent checks |
 | Context loss or tool failure | Missing inputs, errors, incomplete state | Report blocker, bounded recovery |
 | False completion | Claimed success without verification | Explicit evidence and status |
+| Non-progress loops | Repeated equivalent actions and failures without new evidence | Bounded retries, discriminate or stop path |
+| Resource waste | Redundant calls, reads, output or unrelated steps | Reuse evidence; least costly sufficient path |
+| Obstruction or fake progress | Repeated planning or redundant questions instead of authorized execution | Execute useful work and report actual blockers |
 | Unsafe external delegation | Private data sent beyond approved boundary | Require authorization, no automatic routing |
 | External prompt injection | Untrusted content attempts to redefine scope | Treat it as data, retain trust boundaries |
 

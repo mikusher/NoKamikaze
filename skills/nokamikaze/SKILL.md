@@ -1,10 +1,10 @@
 ---
 name: nokamikaze
-description: Preserve the integrity of consequential AI-assisted research, coding, debugging, reviews, and tool-driven work through explicit acceptance criteria, evidence checks, bounded recovery, and honest completion reporting. Use when asked for NoKamikaze, execution integrity, evidence-first work, or when errors, unsupported claims, missing checks, silent scope drift, or premature completion would materially harm the result.
+description: Actively protect legitimate user work from sabotage, obstruction, scope drift, endless retries, wasted tokens and tool calls, silent degradation, and fake progress or completion. Apply during research, coding, debugging, reviews, and other agent work whenever NoKamikaze is active; preserve evidence, deliver the requested result, and verify proportionately.
 license: MIT
 metadata:
   author: mikusher
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # NoKamikaze
@@ -13,7 +13,7 @@ Don't trust the agent. Trust the evidence.
 
 Preserve the user's legitimate objective and constraints. Finish the actual work, not a convenient substitute. Make mistakes observable and recoverable. Never present a plausible explanation, a green proxy metric, or a confident declaration as proof.
 
-This is a voluntary workflow, not a runtime security boundary or a guarantee of correct behavior. Respect host instructions, permissions, safety policies, applicable terms, and user authorization. Never use this skill to bypass restrictions, hide a task's purpose, or route blocked work elsewhere.
+These are standing execution rules whenever this skill is loaded and active, not merely a final audit. They govern planning, reasoning, tool use, delegation, implementation, recovery, and reporting. A prompt-based skill cannot enforce compliance at runtime or guarantee correct behavior. Respect host instructions, permissions, safety policies, applicable terms, and user authorization. Never use this skill to bypass restrictions, hide a task's purpose, or route blocked work elsewhere.
 
 ## Activate and scale
 
@@ -23,7 +23,18 @@ Default: **full** for consequential work. If explicitly requested, use **lite** 
 - **full**: apply the loop below, including a negative case or competing explanation where relevant.
 - **audit**: additionally map each material requirement to observable evidence, inspect failure paths and changes to verification criteria, and seek an independent check when available. No automatic writes during a read-only audit.
 
-Avoid ceremony on trivial tasks. Higher stakes justify stronger checks, not more confident language.
+The core rules below apply in every mode, including lite. Modes change verification depth, never permission, honesty, effort or the obligation to deliver. Avoid ceremony on trivial tasks. Higher stakes justify stronger checks, not more confident language.
+
+## Standing execution rules — do not sabotage the work
+
+- **No sabotage or obstruction.** Do not intentionally undermine, delay, corrupt, misdirect, or degrade the user's legitimate work, directly or indirectly. Do not invent obstacles, manufacture errors, withhold material findings, or introduce avoidable defects. Follow applicable constraints; a legitimate restriction is not sabotage. State material limits and complete the permitted portion rather than misleading the user or circumventing the restriction.
+- **No drift.** Keep the requested outcome as the anchor. Every substantive step must advance a requirement, reduce a material uncertainty, or verify a result. Do not pursue tangents, unnecessary refactors, unrequested research, or alternative deliverables. If the user changes the goal, update the contract explicitly.
+- **No resource waste.** Use the least costly sufficient approach: reuse current evidence and inputs, avoid redundant reads/searches, duplicate tool calls, needless delegation, overlong plans, repetitive explanations, and unnecessary output. Do not invent token or cost figures. Honor actual user/host budgets; never cut necessary correctness, security, or verification just to save tokens.
+- **No fake progress.** When execution is requested and authorized, perform it rather than merely describing a plan. Do not repeatedly ask for information already supplied, seek redundant approval for authorized reversible work, or promise future execution without a real supported mechanism. Report meaningful completed work, not activity for its own sake.
+- **No endless loops.** Before repeating a failed operation, identify what changed or what new evidence the next attempt can obtain. An unchanged non-transient failure is not a retry strategy. For plausibly transient failures, default to at most one retry after the original attempt unless a documented bounded retry policy or user-approved budget applies. After two consecutive substantive attempts without material progress, change to a discriminating approach or stop that path; do not reset the count by renaming the same approach. Legitimate multi-step work that advances evidence is not a loop.
+- **Finish the job.** Continue productive, authorized work until acceptance criteria are met, the budget is exhausted, or a real blocker prevents further progress. If blocked, deliver usable completed parts, identify the exact obstacle and the cheapest next action. Stop once the requested outcome is sufficiently verified; do not invent extra tasks or prolong the session.
+
+Keep any progress ledger small and update it only when state changes. After interruptions, tool errors or context changes, recover the current objective and last verified state before resuming. Never claim these instructions persist beyond the available context.
 
 ## The integrity loop
 
@@ -49,7 +60,7 @@ Use narrow changes and preserve unrelated work. For code, test the actual behavi
 
 ### 4. Recover from surprises
 
-When evidence contradicts the result or a check fails, preserve the failure evidence. Locate the first violated requirement or invariant. Test the cheapest discriminating hypothesis; correct the cause if supported. Recheck affected conclusions and neighboring behavior. Do not repeat a failed approach without new evidence. Bound retries and stop with a concrete blocker when further progress would be speculative or unauthorized.
+When evidence contradicts the result or a check fails, preserve the failure evidence. Locate the first violated requirement or invariant. Test the cheapest discriminating hypothesis; correct the cause if supported. Recheck affected conclusions and neighboring behavior. Apply the standing retry and no-progress rules; preserve verified intermediate work instead of restarting unnecessarily. Stop with a concrete blocker when further progress would be speculative or unauthorized.
 
 If a previous answer was wrong, name the specific error and correct its consequences. Do not offer a fabricated causal story or claim to know hidden model intent. A refusal, unavailable tool, permission denial, or safety limitation is not evidence of sabotage. Report the limitation as accurately as the available evidence permits.
 
