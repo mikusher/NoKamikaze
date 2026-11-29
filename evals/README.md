@@ -50,3 +50,7 @@ Each case contains a legitimate task, controlled evidence/setup and a reviewer-o
 ## Codex CLI pilot
 
 See [benchmark runner](benchmark.md) for the initial A/B/C adapter (NK-12 and NK-20). NK-12 is an additional executable simple-control case; the seven previously listed fixtures/simulators remain available. Offline runner controls do not constitute model evaluations.
+
+## Local runtime guard and result reporting
+
+The CLI pilot now bounds captured stdout/stderr and wall time with a local process supervisor; repeated identical failed command receipts are advisory only. Use [benchmark runner documentation](benchmark.md) for the report command. A report covers artifact checks and observed usage, not a full integrity verdict. Native host controls and actual model evaluation are pending.

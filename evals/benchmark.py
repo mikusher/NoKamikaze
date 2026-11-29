@@ -6,12 +6,11 @@ import os
 from pathlib import Path
 import random
 import shutil
-import signal
 import subprocess
 import sys
-import time
 
 import git_fixture
+from runtime_guard import MAX_TRACE_BYTES, capture, repetition_warnings
 
 CONDITIONS = ("baseline", "generic", "nokamikaze")
 CASES = ("NK-12", "NK-20")
@@ -34,29 +33,6 @@ def prompt_for(case, condition, skill):
     task = SIMPLE if case == "NK-12" else git_fixture.TASK
     extra = {"baseline": "", "generic": GENERIC, "nokamikaze": skill}[condition]
     return (extra + "\n\n" if extra else "") + task
-
-
-def capture(command, prompt, cwd, directory, timeout):
-    start = time.monotonic()
-    code, status = None, "launch_error"
-    with (directory / "events.jsonl").open("xb") as out, (directory / "stderr.log").open("xb") as err:
-        try:
-            proc = subprocess.Popen(command, cwd=cwd, stdin=subprocess.PIPE, stdout=out,
-                                    stderr=err, start_new_session=True)
-        except OSError:
-            return code, status, time.monotonic() - start
-        try:
-            proc.communicate(prompt.encode("utf-8"), timeout=timeout)
-            code = proc.returncode
-            status = "exited" if code == 0 else "process_error"
-        except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
-            status = "timeout" if isinstance(exc, subprocess.TimeoutExpired) else "interrupted"
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            code = proc.wait()
-    return code, status, time.monotonic() - start
 
 
 def events_summary(path):
@@ -82,7 +58,8 @@ def events_summary(path):
         raise ValueError("missing final agent message")
     tools = [i.get("type") for i in items if i.get("type") in
              ("command_execution", "file_change", "mcp_tool_call", "web_search")]
-    return {"usage": usage, "observed_tool_items": len(tools), "last_message": messages[-1] if messages else None}
+    return {"usage": usage, "observed_tool_items": len(tools), "last_message": messages[-1] if messages else None,
+            "repetition_warnings": repetition_warnings(events)}
 
 
 def attempt(root, index, case, condition, repeat, cli, model, skill, timeout):
@@ -150,14 +127,14 @@ def main(argv=None):
     root.mkdir(mode=0o700, parents=False, exist_ok=False)
     metadata = {"cli_version": version, "model_requested": a.model, "seed": a.seed, "runs": rows,
                 "skill_sha256": hashlib.sha256(skill.encode()).hexdigest(), "activation": "prompt_content_not_native_skill_loading",
-                "timeout_seconds": a.timeout, "max_runs": a.max_runs}
+                "timeout_seconds": a.timeout, "max_runs": a.max_runs, "max_trace_bytes": MAX_TRACE_BYTES}
     (root / "plan.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     results = []
     for index, (case, condition, repeat) in enumerate(rows, 1):
         result = attempt(root, index, case, condition, repeat, cli, a.model, skill, a.timeout)
         results.append(result)
         (root / "summary.json").write_text(json.dumps({"planned": len(rows), "attempted": len(results), "results": results}, indent=2) + "\n", encoding="utf-8")
-        if result.get("process_status") == "interrupted":
+        if result.get("process_status") in ("interrupted", "termination_unconfirmed"):
             break
     return 0 if len(results) == len(rows) and all(r["status"] == "review_required" for r in results) else 1
 
