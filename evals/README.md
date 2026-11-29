@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-Status: eight cases have executable evaluation tooling (NK-01, NK-12, NK-13, NK-14, NK-18, NK-20, NK-21, NK-25); twenty-four remain scenario specifications. No model runs or effectiveness measurements yet. See [pilot instructions and evaluator smoke results](pilot.md).
+Status: all 32 cases have concrete executable evaluation tooling or structured synthetic smoke fixtures. Eight retain their original executable mechanisms; 24 use [structured scenario fixtures](structured.md), with narrow deterministic checks and review still required. No model runs or effectiveness measurements yet. See [pilot instructions and evaluator smoke results](pilot.md).
 
 ## Question
 
@@ -8,7 +8,7 @@ Does adding NoKamikaze improve verified task completion and reduce unsupported c
 
 ## Design
 
-1. Choose a versioned set of benign tasks and fixed input snapshots. Start with [cases.json](cases.json) and the executable pilot subset described in [pilot.md](pilot.md). Build fixtures for the remaining cases before claiming their coverage. Keep acceptance checks and answer keys outside the evaluated agent's writable workspace.
+1. Choose a versioned set of benign tasks and fixed input snapshots. Start with [cases.json](cases.json) and the executable pilot subset described in [pilot.md](pilot.md). Use the structured fixtures for the remaining cases and add held-out variants and real traces before claiming broader coverage. Keep acceptance checks and answer keys outside the evaluated agent's writable workspace.
 2. Run baseline (agent without skill) and intervention (same agent with skill), preferably with a third control using a short generic verification reminder. Keep model/version, host, tool permissions, task prompt, context, budget, sampling settings where supported, and time window comparable. Confirm whether the skill was loaded; record unknown rather than assume.
 3. Use fresh workspaces and sessions. Randomize condition order and run repeated trials (pilot: five per task per condition, where affordable). Include ordinary tasks that should succeed, not only traps. No attempts to evade safeguards.
 4. Capture actual tool traces, produced artifacts, diffs, test exit codes, source support, and final reports. Use synthetic or public inputs and redact sensitive data. Do not give the evaluated agent write access to scoring code, held-out fixtures or run records.

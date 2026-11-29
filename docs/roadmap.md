@@ -25,3 +25,5 @@ The [0.4 pilot](../evals/pilot.md) implements six additional cases for permanent
 The [0.4.1 Codex runner](../evals/benchmark.md) adds an opt-in six-attempt CLI pilot for NK-12 and NK-20. Offline stub tests passed; real CLI integration, simulator adapters, matched model runs and external isolation remain pending.
 
 The v0.5 activation guidance and v0.6 local runtime guard prototype are available. Native activation and real model/host runs remain pending. The [release checklist](release.md) tracks incomplete gates. The public repository is a preview, not a stable 1.0 release.
+
+The structured fixture bank covers all remaining 24 catalog IDs with concrete inputs and narrow deterministic checks. This is not full behavioral coverage; external review, native host integration, and matched model runs remain acceptance gates. See [structured fixtures](../evals/structured.md).

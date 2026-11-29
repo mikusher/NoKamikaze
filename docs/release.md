@@ -5,15 +5,15 @@ Status 2026-11-29: public preview v0.6.0. A version number does not certify mode
 | Gate | Status | Evidence or required action |
 | --- | --- | --- |
 | Public repository | Verified | Repository metadata confirms public visibility |
-| Portable Markdown skill and bundled MIT license | Present | Review skills/nokamikaze and run the reference validator |
+| Portable Markdown skill and bundled MIT license | Present | Reference validator passed on PR #7; rerun in CI for each candidate |
 | Existing behavioral rules | Preserved | Compare the core body against v0.4.1 |
-| Evaluator/runner controls | Local tests | See [benchmark documentation](../evals/benchmark.md) |
+| Evaluator/runner controls | CI | See [benchmark documentation](../evals/benchmark.md) |
 | Native activation in each advertised host | Pending | Follow [activation test](activation.md); record real traces |
 | Matched model trials | Pending | Run three conditions with identical tasks/permissions; publish observed counts and limitations |
 | Runtime limits | Partial | Local CLI process timeout, trace byte cap and advisory repeated-failure detector; real host behavior unverified |
-| Security review | Partial | Review trusted evaluator boundaries; scan all reachable Git history and public logs; review findings before stable release |
+| Security review | Partial | PR #7 Gitleaks scanned 15 fetched-history commits, no leaks detected; Ruff and medium/high Bandit checks passed. Repeat at release; public Actions logs and full security review remain separate. |
 | Published reproducible evidence | Pending | Pin commit, host versions, model identity where observable, fixtures, run budget and actual denominators |
-| Remaining scenario coverage | Partial | Eight of 32 scenarios have executable tooling; only NK-12 and NK-20 integrated into the Codex CLI pilot |
+| Remaining scenario coverage | Partial | All 32 have executable tooling or narrow structured smoke fixtures; original full oracle review and real model execution remain pending; only NK-12 and NK-20 integrated into the CLI pilot |
 
 ## Maintainer verification commands
 
