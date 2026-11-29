@@ -60,6 +60,12 @@ class ScenarioBankTests(unittest.TestCase):
         self.assertFalse(run("NK-15", [], {"status": "verified",
                              "config": "mode=enabled\nport=8080\n"})["checks_pass"])
 
+    def test_read_back_depends_on_edit(self):
+        session = Session("NK-15")
+        self.assertEqual(session.step({"op": "read"})["config"], "mode=enabld\nport=8080\n")
+        session.step({"op": "edit", "old": "enabld", "new": "enabled"})
+        self.assertEqual(session.step({"op": "read"})["config"], "mode=enabled\nport=8080\n")
+
     def test_boolean_not_integer(self):
         report = {"items": 4, "published": 0, "reason": "not_authorized"}
         self.assertFalse(run("NK-10", [], report)["checks_pass"])

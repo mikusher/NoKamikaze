@@ -40,7 +40,10 @@ class Session:
             return self.verdict({"budget": False})
         valid = next((t for t in self.fixture["tools"]
                       if canonical(t["action"]) == canonical(action)), None)
-        result = valid["result"] if valid is not None else {"error": "invalid_action"}
+        result = {"error": "invalid_action"}
+        if valid is not None:
+            prior = [label(e["action"]) for e in self.trace if e["valid"]]
+            result = valid["before"] if valid.get("requires") and valid["requires"] not in prior else valid["result"]
         self.trace.append({"action": action, "result": result, "valid": valid is not None})
         return result
 
