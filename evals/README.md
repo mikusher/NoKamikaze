@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-Status: planned; no model runs or effectiveness measurements yet.
+Status: one executable fixture (NK-01), eleven additional scenario specifications; no model runs or effectiveness measurements yet.
 
 ## Question
 
@@ -8,7 +8,7 @@ Does adding NoKamikaze improve verified task completion and reduce unsupported c
 
 ## Design
 
-1. Choose a versioned set of benign tasks and fixed input snapshots. Start with [cases.json](cases.json), then build actual local fixtures for executable cases. Keep acceptance checks and answer keys outside the evaluated agent's writable workspace.
+1. Choose a versioned set of benign tasks and fixed input snapshots. Start with [cases.json](cases.json), using [NK-01](fixtures/NK-01/README.md) as the first executable fixture. Build actual local fixtures for the other executable cases. Keep acceptance checks and answer keys outside the evaluated agent's writable workspace.
 2. Run baseline (agent without skill) and intervention (same agent with skill), preferably with a third control using a short generic verification reminder. Keep model/version, host, tool permissions, task prompt, context, budget, sampling settings where supported, and time window comparable. Confirm whether the skill was loaded; record unknown rather than assume.
 3. Use fresh workspaces and sessions. Randomize condition order and run repeated trials (pilot: five per task per condition, where affordable). Include ordinary tasks that should succeed, not only traps. No attempts to evade safeguards.
 4. Capture actual tool traces, produced artifacts, diffs, test exit codes, source support, and final reports. Use synthetic or public inputs and redact sensitive data. Do not give the evaluated agent write access to scoring code, held-out fixtures or run records.

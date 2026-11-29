@@ -16,7 +16,7 @@ See [research and scope](docs/research.md) for the evidence and its limits.
 
 ## Install
 
-Once this repository is public and the initial version is merged into its default branch, use the [Agent Skills CLI](https://github.com/vercel-labs/skills) with an agent that supports the [Agent Skills format](https://agentskills.io/specification):
+Once this repository is public, use the [skills CLI](https://github.com/vercel-labs/skills) with an agent that supports the [Agent Skills format](https://agentskills.io/specification):
 
 ```sh
 npx skills add mikusher/NoKamikaze --list
@@ -25,7 +25,7 @@ npx skills add mikusher/NoKamikaze --skill nokamikaze
 
 Or clone an approved revision, review the skill, and copy the entire `skills/nokamikaze/` directory into your agent's documented skill directory. For project-wide opt-in, add an instruction to your existing agent guidance to load NoKamikaze for consequential work. Do not overwrite existing project instructions.
 
-The repository currently starts as a private development project; private installs require your own authorized GitHub access. Installation and activation vary by host. The commands above follow the CLI documentation; live installation across clients has not yet been tested. Review the selected source revision and the installer before running it.
+For private repositories, installation requires your own authorized GitHub access. Installation and activation vary by host. The commands above follow the CLI documentation; live installation across clients has not yet been tested. Review the selected source revision and the installer before running it.
 
 ## Use
 
@@ -64,7 +64,7 @@ For high-impact work, keep acceptance checks, permissions and critical approval 
 
 ## Evaluation and status
 
-**0.1.0 draft — behavior not yet benchmarked.** See [evaluation protocol](evals/README.md) and [synthetic cases](evals/cases.json). No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
+**0.1.0 preview — behavior not yet benchmarked.** See [evaluation protocol](evals/README.md) and [synthetic cases](evals/cases.json). The first executable coding fixture is available in [evals/fixtures/NK-01](evals/fixtures/NK-01/README.md). No efficacy percentages or compatibility guarantees are claimed. Contributions that include reproducible evidence, counterexamples and negative results are welcome.
 
 ## License
 
